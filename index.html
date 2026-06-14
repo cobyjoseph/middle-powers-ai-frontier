@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Middle Powers to the AI Frontier — Two Costed Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terracotta:#963721;
+    --cream:#fdf7e2;
+    --navy:#07215c;
+    --saffron:#e0a82e;
+    --ink:#2a2118;
+    --muted:#6b5d49;
+    --rule:#e6dcc0;
+    --card:#fffdf6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Source Serif 4",Georgia,serif;
+    font-size:1.075rem;
+    line-height:1.62;
+    -webkit-text-size-adjust:100%;
+  }
+  /* scroll progress bar */
+  #progress{
+    position:fixed;top:0;left:0;height:4px;width:0%;
+    background:var(--terracotta);z-index:50;transition:width .08s linear;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:0 22px 96px;}
+  header.masthead{
+    border-bottom:3px solid var(--navy);
+    margin:0 0 8px;padding:46px 0 26px;
+  }
+  .kicker{
+    font-family:"Inter",sans-serif;font-weight:600;font-size:.72rem;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--terracotta);margin:0 0 14px;
+  }
+  h1{
+    font-weight:700;font-size:2.15rem;line-height:1.12;margin:0 0 16px;color:var(--navy);
+    letter-spacing:-.01em;
+  }
+  .dek{font-size:1.12rem;color:var(--muted);margin:0 0 18px;}
+  .meta{
+    font-family:"Inter",sans-serif;font-size:.8rem;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:6px 18px;border-top:1px solid var(--rule);padding-top:14px;
+  }
+  .meta b{color:var(--ink);font-weight:600}
+  /* note card for Jenna */
+  .note{
+    background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--saffron);
+    border-radius:4px;padding:16px 18px;margin:26px 0;font-size:1rem;
+  }
+  .note .lbl{font-family:"Inter",sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--saffron);display:block;margin-bottom:6px;}
+  /* TOC */
+  nav.toc{
+    background:var(--card);border:1px solid var(--rule);border-radius:6px;
+    padding:14px 20px;margin:26px 0 34px;
+  }
+  nav.toc .lbl{font-family:"Inter",sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--terracotta);display:block;margin-bottom:8px;}
+  nav.toc ol{margin:0;padding-left:1.2em;}
+  nav.toc li{margin:3px 0;font-family:"Inter",sans-serif;font-size:.92rem;}
+  nav.toc a{color:var(--navy);text-decoration:none;}
+  nav.toc a:hover{text-decoration:underline;}
+  h2{
+    font-weight:700;font-size:1.5rem;color:var(--navy);margin:2.6em 0 .5em;
+    padding-top:.4em;border-top:1px solid var(--rule);line-height:1.18;
+  }
+  h3{font-weight:700;font-size:1.12rem;color:var(--terracotta);margin:1.8em 0 .4em;}
+  p{margin:0 0 1.05em;}
+  strong{font-weight:700;color:var(--navy);}
+  em{font-style:italic;}
+  a{color:var(--terracotta);}
+  blockquote{
+    margin:1.4em 0;padding:14px 18px;background:#f3ead0;border-left:4px solid var(--terracotta);
+    border-radius:3px;font-size:1rem;color:var(--ink);
+  }
+  blockquote p:last-child{margin-bottom:0;}
+  ul,ol{margin:0 0 1.1em;padding-left:1.35em;}
+  li{margin:.32em 0;}
+  code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:#f0e7cf;padding:.1em .35em;border-radius:3px;}
+  .bluf{
+    background:var(--navy);color:#f4eeda;border-radius:8px;padding:22px 24px;margin:6px 0 10px;
+  }
+  .bluf h2{color:#fff;border-top:none;margin:0 0 .5em;padding-top:0;}
+  .bluf strong{color:var(--saffron);}
+  .bluf a{color:var(--saffron);}
+  /* tables */
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.2em 0;border:1px solid var(--rule);border-radius:6px;}
+  table{border-collapse:collapse;width:100%;min-width:540px;font-size:.9rem;font-family:"Inter",sans-serif;}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.4;}
+  th{background:#f3ead0;color:var(--navy);font-weight:600;font-size:.82rem;}
+  tbody tr:nth-child(even){background:#fbf6e6;}
+  td:first-child{font-weight:600;color:var(--ink);}
+  .scrollhint{font-family:"Inter",sans-serif;font-size:.75rem;color:var(--muted);margin:-.6em 0 1.4em;display:none;}
+  hr{border:none;border-top:2px solid var(--navy);margin:2.4em 0;opacity:.25;}
+  footer{margin-top:54px;padding-top:20px;border-top:1px solid var(--rule);
+    font-family:"Inter",sans-serif;font-size:.82rem;color:var(--muted);}
+  @media (max-width:560px){
+    body{font-size:1.02rem;}
+    h1{font-size:1.7rem;}
+    h2{font-size:1.28rem;}
+    .wrap{padding:0 16px 72px;}
+    .scrollhint{display:block;}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="kicker">AI Policy · Compute Economics</p>
+  <h1>Middle Powers to the AI Frontier</h1>
+  <p class="dek">What it would actually cost for a coalition of middle powers to band together and reach the AI frontier — and what it would cost to get there <em>and</em> be fully sovereign, not dependent on the U.S.</p>
+  <div class="meta">
+    <span><b>June 2026</b></span>
+    <span>Two costed questions</span>
+    <span>Sources &amp; confidence flags throughout</span>
+  </div>
+</header>
+
+<div class="note">
+  <span class="lbl">A quick note</span>
+  Two questions I wanted a real number on: (1) how much it costs a group of mid-sized countries to build a top-tier AI model, and (2) how much more it costs if they want to do it without depending on the United States. Short version below, then the full breakdown. Every figure has a source and a confidence level so you can see what's solid versus what's an estimate.
+</div>
+
+<nav class="toc">
+  <span class="lbl">Contents</span>
+  <ol>
+    <li><a href="#bluf">The bottom line</a></li>
+    <li><a href="#q1">Q1 — Reaching the frontier on today's stack</a></li>
+    <li><a href="#q2">Q2 — Reaching it <em>and</em> being sovereign</a></li>
+    <li><a href="#precedents">What countries have actually funded</a></li>
+    <li><a href="#coalition">What "banding together" changes</a></li>
+    <li><a href="#uncertain">What we can't be sure of</a></li>
+    <li><a href="#sources">The load-bearing numbers</a></li>
+  </ol>
+</nav>
+
+<section class="bluf" id="bluf">
+<h2>The bottom line</h2>
+<p><strong>Reaching the frontier on the current Western stack is a money problem a coalition can solve:</strong> ~$0.5–2B for a one-shot frontier model if you rent compute, or ~$3–6B if you buy the cluster, and ~$2–9B/year to run a credible fast-follower program. True bleeding-edge parity is ~$10–20B+/yr and rising.</p>
+<p>The headline training run (~1e26 FLOP of compute) is only ~$150–400M. The real cost is the program around it — total R&amp;D compute is roughly 4–10× that run — plus the cluster (~$2–4.5B if you buy it), plus the fact that the frontier moves ~4.7×/yr in compute (~2–3×/yr in dollars after hardware gets cheaper).</p>
+<p><strong>Full sovereignty splits sharply by level.</strong> Owning the cloud while still buying NVIDIA chips adds datacenter and power capex (~$5–40B depending on scale) and is doable in ~2–3 years — but the U.S. keeps the off-switch through export licensing. Sovereignty all the way down to the silicon is not a price, it's a generational industrial bet: ~$200B–$1T+ over 10–20 years <em>plus</em> ~$20–40B/yr indefinitely, gated by chokepoints money cannot clear (ASML's monopoly on EUV machines, TSMC's tacit manufacturing know-how, U.S. jurisdiction over chip-design software, the memory-chip oligopoly).</p>
+<p><strong>The one thing money buys cleanly is diversified dependence on U.S. allies — not silicon independence.</strong></p>
+</section>
+
+<h2 id="q1">Q1 — Cost to reach the frontier on the current (Western) stack</h2>
+<p><strong>Target spec.</strong> "Frontier" = ~1e26 training FLOP, the genuine edge as of mid-2026 (per Epoch AI, the top model crosses 1e26 around January 2026; xAI's Grok 3 was the first model above it, February 2025). Only a handful of runs have crossed the line. Compute grows ~4.7×/yr — but the price of compute falls ~2× every ~1.5–2 years, so the <em>dollar</em> cost to hold position grows ~2–3×/yr, not 4.7×.</p>
+
+<h3>Two accounting rules that prevent the common errors</h3>
+<ul>
+<li><strong>The final run is inside the overhead, not on top of it.</strong> Total R&amp;D compute = (final-run cost) × (a 4–10× overhead multiplier). The run is the "1×" inside the multiplier. Adding a separate "final run" line on top double-counts it.</li>
+<li><strong>Rent and buy are two separate paths — never mix them in one total.</strong> If you rent, the run and overhead are both priced by the hour. If you buy, the cluster is a one-time capex and everything runs on owned hardware at an amortized rate. You can't pay capex for the GPUs <em>and</em> charge hourly rental for the same compute.</li>
+</ul>
+
+<h3>The cost stack</h3>
+<p class="scrollhint">→ scroll table sideways</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Component</th><th>One-time capex</th><th>Annual recurring</th><th>Source / confidence</th></tr></thead>
+<tbody>
+<tr><td>Final training run (RENT path)</td><td>—</td><td>~$150–400M per 1e26 run (70–100M H100-hrs; reserved frontier-scale block ~$3–5+/hr incl. interconnect premium, not the ~$2/hr commodity spot floor)</td><td>Calc from Epoch/NVIDIA specs + 2026 reserved-deal quotes. <strong>Medium</strong></td></tr>
+<tr><td>Final training run (BUY / amortized)</td><td>(uses owned cluster below)</td><td>~$80–200M per 1e26 run (amortized hardware)</td><td>Epoch amortized: GPT-4 ~$40M, Gemini Ultra ~$30M; 1e26 ≈ 3–5× GPT-4. <strong>Medium</strong></td></tr>
+<tr><td>Program R&amp;D overhead (incl. the run)</td><td>—</td><td>Total R&amp;D compute = run × 4–10×. Rent: ~$0.6–4B/yr. Buy: ~$0.3–2B/yr amortized.</td><td>Epoch: final-run share of R&amp;D compute = 9.6% / 12.3% / 22.6% across three labs. <strong>High</strong></td></tr>
+<tr><td>Cluster hardware (BUY path only)</td><td>~$2.0–4.5B for 50–100k H100s @ $40–45k/GPU all-in (silicon + networking ~10–15% + liquid cooling + spares + storage/software + thin facility slice); ~$1.0–2.5B for 16–32k GB200-class</td><td>Re-bought every ~2–3 yrs (depreciation)</td><td>SemiAnalysis 100k-H100 (&gt;$4B servers alone, &gt;150MW). <strong>Medium-high</strong></td></tr>
+<tr><td>First-build "learning tax"</td><td>Risk write-down on the first ~$2–5B cluster (likely mis-spec'd, written down fast as the field moves)</td><td>—</td><td>Observed in early sovereign builds. <strong>Medium</strong></td></tr>
+<tr><td>Talent (core + bench)</td><td>Front-loaded signing/guarantees</td><td>~$150–500M/yr (30–80 core + 150–300 contributors at ~$500K–1M loaded); $300M–$1B+ at U.S.-lab top-of-market</td><td>Epoch median $330K/researcher understates top labs 3–5×. <strong>Medium</strong></td></tr>
+<tr><td>Data (licensing + RLHF + curation)</td><td>~$30–150M initial corpus</td><td>~$50M–$300M/yr serious program; ~$1B/yr only to match top labs</td><td>Reddit $60–70M/yr; publishers $10–16M each. <strong>Medium</strong> ("$1B/yr" is low-confidence)</td></tr>
+<tr><td>Networking / interconnect</td><td>~10–15% of cluster capex (folded into all-in)</td><td>—</td><td>At frontier scale, the fabric is what makes a single run <em>possible</em> and the #1 source of run-killing faults. SemiAnalysis. <strong>High</strong></td></tr>
+<tr><td>Software / CUDA-exit (efficiency tax)</td><td>—</td><td>Engineering-time + ~10–30% efficiency haircut on non-NVIDIA</td><td>A recurring performance tax, not a one-time fee. <strong>Medium</strong></td></tr>
+<tr><td>Energy</td><td>—</td><td>Small share: 2–6% of dev cost; ~$124M/yr per 100MW at wholesale (≈ $1.24B/yr/GW)</td><td>Epoch; SemiAnalysis. <strong>High</strong> on share</td></tr>
+</tbody>
+</table></div>
+<p><strong>Cost composition (Epoch, confirmed):</strong> hardware 47–67%, R&amp;D staff 29–49%, energy 2–6%.</p>
+
+<h3>Q1 totals</h3>
+<p><strong>(a) One-shot single frontier model.</strong></p>
+<ul>
+<li><strong>Rent everything:</strong> rented run (~$150–400M) × overhead (4–10×). A fast-follower copying a known recipe plus a modest team and data lands at roughly <strong>~$0.5–2B</strong> — without buying any hardware.</li>
+<li><strong>Buy the cluster:</strong> ~$2–4.5B one-time hardware + the program run on owned iron (~$0.3–2B) ≈ <strong>~$3–6B</strong>, and you then own a depreciating asset.</li>
+<li><em>Caveat:</em> DeepSeek-V3's famous $5.576M is the <em>marginal</em> final-run cost on already-owned hardware, excluding prior R&amp;D, data, and the ~$1.3B cluster. It is not reproducible by a newcomer without that infrastructure — the 216× gap to total cost <em>is</em> the overhead made visible.</li>
+</ul>
+<p><strong>(b) Sustained program (several years).</strong></p>
+<ul>
+<li><strong>Credible fast-follower (~6–12 months behind — the realistic coalition posture):</strong> ~$2–9B/yr all-in.</li>
+<li><strong>True bleeding-edge parity (no lag):</strong> ~$10–20B+/yr and rising. (Anthropic alone disclosed ~$9.7B of 2025 spend; per-run costs are projected above $1B by 2027.)</li>
+</ul>
+
+<h2 id="q2">Q2 — Cost to reach the frontier AND be fully sovereign</h2>
+<p>Think of sovereignty as a ladder — the top rungs are cheap and ownable, the bottom rung is the wall.</p>
+<p class="scrollhint">→ scroll table sideways</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Layer</th><th>Ownable by a coalition?</th><th>Cost / time</th></tr></thead>
+<tbody>
+<tr><td>1. Model / weights</td><td>Fully ownable</td><td>Talent budget (Q1), not denial</td></tr>
+<tr><td>2. Data</td><td>Fully ownable (caveats on non-English + licensed corpora)</td><td>Money + crawl infrastructure</td></tr>
+<tr><td>3. Compute / cloud (own DCs, buy NVIDIA)</td><td>Ownable, power-gated</td><td>Q2a below</td></tr>
+<tr><td>5. Energy</td><td>Partially ownable, region-dependent</td><td>~$0.6B/yr per GW (self-gen rate); interconnect 4–10 yr</td></tr>
+<tr><td>6. Software / CUDA</td><td>Dependent in practice; escapable at a ~10–30% efficiency haircut</td><td>Coupled to hardware choice</td></tr>
+<tr><td>4. Hardware / silicon</td><td><strong>NOT ownable this decade</strong></td><td>Q2b below</td></tr>
+</tbody>
+</table></div>
+
+<h3>(2a) Sovereign cloud / datacenters, still buying NVIDIA</h3>
+<p>This is the <strong>Gulf / EU-gigafactory model</strong>, and it works: you own the buildings, you train and physically hold your weights, you run on your own power — but the chips are NVIDIA under a U.S. export license.</p>
+<p class="scrollhint">→ scroll table sideways</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Scope</th><th>Facility/power only (excl. chips)</th><th>All-in (facility + power + GB200-class chips)</th></tr></thead>
+<tbody>
+<tr><td>One frontier cluster (150–250 MW)</td><td>~$2.0–3.5B one-time</td><td>~$5.5–9.5B</td></tr>
+<tr><td>Durable frontier lab (1 GW)</td><td>~$13–16B one-time</td><td>~$35–40B (Epoch anchor: $38B/GW; ~$8.5B/yr to run)</td></tr>
+</tbody>
+</table></div>
+<p><strong>The binding constraint here is time, not dollars:</strong></p>
+<ul>
+<li><strong>Grid interconnect: 4–7+ years</strong> (U.S. projects averaged &gt;7 yrs to energize in 2025). The #1 non-buyable constraint — though states that control their own grid and permitting (Gulf, France) move faster.</li>
+<li><strong>Gas turbines (the grid workaround): 3–7 yr lead times</strong>, new-plant cost up 66%. This is why xAI, Stargate, and HUMAIN self-generate.</li>
+<li><strong>NVIDIA allocation + U.S. export license.</strong> Even allied buyers need U.S. sign-off. Proven precedent: in November 2025, U.S. Commerce authorized up to 70,000 GB300 chips (35k each) to UAE's G42 and Saudi's HUMAIN, with security conditions. Access is real — but it's a U.S.-controlled off-switch, not independence.</li>
+</ul>
+<p><strong>Net 2a:</strong> ~$5–10B for one sovereign frontier cluster, ~$35–40B for a 1-GW gigafactory, achievable in ~2–3 years if power and turbines are secured early. Running cost ~$2–9B/yr, dominated by chip refresh.</p>
+
+<h3>(2b) Full supply-chain sovereignty down to silicon</h3>
+<p><strong>This is not a procurement; it's a generational industrial bet — and a perpetual burn, not a one-time lump.</strong> A leading-edge fab is $20–30B+ in capex, but TSMC, Intel, and Samsung each spend $20–30B+ <em>per year</em> in capex plus billions/yr in process R&amp;D <em>indefinitely</em> to hold the frontier, which moves every ~2 years just like the model frontier.</p>
+<p>Four stacked chokepoints, and why money alone cannot clear them:</p>
+<ol>
+<li><strong>ASML's EUV monopoly.</strong> 100% of the machines that print leading-edge chips come from one Dutch firm. Low-NA ~$170M each, High-NA ~$380M. Output is tiny and pre-allocated; only a handful of High-NA units have shipped as of mid-2026. No second source at any price.</li>
+<li><strong>TSMC's tacit yield know-how.</strong> Competitors with <em>identical</em> ASML tools (Intel, Samsung) persistently trail on yield. A fab is $20–30B+ and 3–5 years to build, decades to learn to run. Money buys the building and the tools, not the process.</li>
+<li><strong>U.S. export jurisdiction.</strong> Chip-design software is ~96% U.S. (Synopsys/Cadence/Siemens), and the Foreign Direct Product Rule reaches any foreign fab using U.S.-origin software or tooling — even with zero U.S.-located production.</li>
+<li><strong>The memory-chip (HBM) oligopoly.</strong> Three firms, sold out through 2026, no new entrant in 10+ years.</li>
+</ol>
+<p><strong>Order of magnitude:</strong> building the whole chain ≈ <strong>~$200B–$1T+ over 10–20 years, plus a perpetual ~$20–40B/yr</strong> to stay at the silicon frontier, with a real (double-digit-percent) chance of never reaching parity.</p>
+<blockquote><p><strong>Pricing full sovereignty as "just $20–40B for a fab" is the single most common mistake.</strong> The realistic cost is that capex <em>plus</em> a sustained ~$20–40B/yr national program <em>forever</em> <em>plus</em> time that cannot be compressed.</p></blockquote>
+<p>The validating precedent: <strong>Japan's Rapidus</strong> — fully state-backed, needs ~¥5T (~$34.5B) for 2nm, has raised only ~half. Its target is 2nm <em>risk</em> production by 2027, not frontier-parity volume, and it explicitly does not attempt machine or software independence (it relies on ASML, IBM, imec). Even a coalition pooling Dutch (ASML), Japanese (Rapidus, TEL), and EU (imec) capability would still sit inside U.S. export jurisdiction. So sovereignty <em>from the U.S.</em> down to silicon is, for a U.S.-allied coalition, closer to impossible-by-construction than merely expensive. The only non-U.S. silicon path runs through China — which just swaps which great power holds the off-switch.</p>
+
+<h2 id="precedents">What countries have actually funded</h2>
+<p>Three tiers:</p>
+<ul>
+<li><strong>Tier 1 — National capacity, not frontier (most programs).</strong> Canada ~C$2B+, India ~$1.25B / 38k GPUs, Japan ~$6.3B, South Korea ~$1.1B / 13k GPUs, UK £2B, EU's EuroHPC machines. These are ~10k–40k-GPU shared research clusters — about an order of magnitude below a single 100k-chip gigafactory, and shared across many users, not dedicated to one frontier run.</li>
+<li><strong>Tier 2 — Frontier-scale hardware, not sovereign (the Gulf).</strong> UAE Stargate (1 GW now, 5 GW campus, ~$20B) and Saudi HUMAIN (~$100B aggregated). The only middle-power efforts buying frontier-class hardware — and the <em>least</em> sovereign: U.S. chips under U.S. license, run by U.S. hyperscalers. This is exactly Q2a.</li>
+<li><strong>Tier 3 — Headline mobilization, not committed spending (EU / France).</strong> The EU "€200B" is mostly private pledges; only ~€7B of the gigafactory tranche is actually-committed public money. France's "€109B" is summit investment pledges, not a government check. Discount heavily.</li>
+</ul>
+<p><strong>Genuine multi-country pooling for the frontier barely exists yet.</strong> EuroHPC (pooled procurement of shared supercomputers) is the strongest real precedent, but it builds shared research capacity, not a pooled frontier training run. No one has solved pooling a single dedicated frontier run across sovereign governments.</p>
+
+<h2 id="coalition">What "banding together" changes</h2>
+<p><strong>Where pooling helps:</strong></p>
+<ul>
+<li><strong>Capex amortization.</strong> A $5–10B cluster or even a $35–40B gigafactory is out of reach for most single middle powers but within reach of a Canada+Korea+Japan+UK+EU+Gulf pool (combined announced programs already exceed $20B).</li>
+<li><strong>Power complementarity.</strong> Members with surplus firm power (France nuclear, Gulf gas/solar, Canada/Nordics hydro) host the compute; capital-rich, power-poor members fund it. This directly attacks the #1 constraint by building where the power already is.</li>
+<li><strong>Talent density.</strong> Pool the scarce 30–80 core researchers instead of each country out-bidding U.S. labs alone.</li>
+<li><strong>Procurement leverage.</strong> A pooled order carries more weight in NVIDIA's queue and in U.S. license negotiations.</li>
+</ul>
+<p><strong>Where pooling does not help:</strong></p>
+<ul>
+<li><strong>The silicon chokepoints.</strong> Pooled money cannot create a second EUV source, transfer TSMC's tacit knowledge faster, exit U.S. jurisdiction, or compress fab and grid lead times. A coalition reaches diversified dependence on U.S. allies, not silicon independence.</li>
+<li><strong>Governance friction.</strong> Pooled runs need agreement on who holds the weights, who gets access, and who controls the off-switch — the reason this hasn't happened despite the obvious capital logic.</li>
+<li><strong>The moving target.</strong> Pooling lowers the per-member bill but doesn't change that the frontier moves every cycle. Re-spend or fall off in ~12 months.</li>
+</ul>
+<p><strong>Bottom line:</strong> banding together makes Q1 and Q2a clearly affordable and faster (especially via power-rich members hosting). It does almost nothing for Q2b except by including the right members (Netherlands, Japan) — and even then, full independence from the U.S. is blocked by export jurisdiction, not budget.</p>
+
+<h2 id="uncertain">What we can't be sure of</h2>
+<ul>
+<li><strong>Hardware-efficiency assumptions swing the GPU-hour count ~2×</strong> — real frontier efficiency runs below the central estimate, pushing run cost toward the high end.</li>
+<li><strong>"1e26 FLOP" is a fuzzy, moving target</strong> — newer reasoning models decouple the clean numbers and add an inference-time compute tail.</li>
+<li><strong>The 4–10× overhead multiplier is from three labs, one year</strong> — a fast-follower could sit at the low end, lowering Q1.</li>
+<li><strong>Headline run costs are estimates, not disclosures</strong> — amortized-hardware vs cloud-rental vs full-program framings differ ~5–10×. The per-run number is the one most likely to be misquoted.</li>
+<li><strong>Power, not money, may be the real near-term constraint</strong> on the largest runs. Energy cost depends entirely on grid-wholesale (~$1.24B/yr/GW) vs self-generated sovereign rate (~$0.6B/yr/GW).</li>
+<li><strong>The Q2b $200B–$1T+ figure is an order-of-magnitude inference</strong>, dominated by the unquantifiable "can you even match TSMC's yield" question.</li>
+<li><strong>Whether a coalition gets Gulf-style license terms is unverified</strong> — the export-control regime is in flux.</li>
+</ul>
+
+<h2 id="sources">The load-bearing numbers (source &amp; confidence)</h2>
+<p class="scrollhint">→ scroll table sideways</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Claim</th><th>Figure</th><th>Source</th><th>Conf.</th><th>Fact / Inf.</th></tr></thead>
+<tbody>
+<tr><td>Frontier = 1e26 FLOP; compute +4.7×/yr</td><td>1e26 FLOP; 4.7×/yr (CI 3.6–6.1×)</td><td>Epoch AI</td><td>High</td><td>Fact</td></tr>
+<tr><td>One 1e26 run, GPU-hours</td><td>70–100M H100-hrs</td><td>Calc; Meta/HF Llama 3.1 anchor</td><td>High</td><td>Inference</td></tr>
+<tr><td>One 1e26 run, cost</td><td>~$150–400M (rent); ~$80–200M (amortized)</td><td>Calc on 2026 rates + Epoch</td><td>Medium</td><td>Inference</td></tr>
+<tr><td>Program overhead multiplier</td><td>4–10× (run is the 1× inside it)</td><td>Epoch — confirmed</td><td>High</td><td>Fact</td></tr>
+<tr><td>Cost composition</td><td>Hardware 47–67%, staff 29–49%, energy 2–6%</td><td>Epoch — confirmed</td><td>High</td><td>Fact</td></tr>
+<tr><td>100k-H100 cluster capex (all-in)</td><td>~$2–4.5B; &gt;150 MW</td><td>SemiAnalysis — confirmed</td><td>High/Med</td><td>Fact</td></tr>
+<tr><td>DeepSeek-V3 marginal vs total cost</td><td>$5.576M run; ~$1.3–1.6B total infra</td><td>arXiv 2412.19437 + SemiAnalysis</td><td>High</td><td>Fact</td></tr>
+<tr><td>1-GW AI datacenter all-in</td><td>$38B; ~$38M/MW; refresh ~$7–8B/yr</td><td>Epoch — confirmed; refresh = calc</td><td>High</td><td>Fact/Inf.</td></tr>
+<tr><td>EUV scanner price + ASML monopoly</td><td>Low-NA ~$170M, High-NA ~$380M; 100% ASML</td><td>Tom's Hardware; Samsung 2-unit sale</td><td>High</td><td>Fact</td></tr>
+<tr><td>Leading-edge fab + perpetual burn</td><td>$20–30B+/fab; ~$20–40B/yr indefinitely</td><td>TSMC Arizona; TSMC/Intel/Samsung capex</td><td>High</td><td>Fact/Inf.</td></tr>
+<tr><td>Sovereign-to-silicon order of magnitude</td><td>~$200B–$1T+ over 10–20yr + ~$20–40B/yr; Rapidus ~$34.5B (still short, still dependent)</td><td>Synthesis + Rapidus reporting</td><td>Medium</td><td>Inference</td></tr>
+<tr><td>Coalition chip-access precedent</td><td>70,000 GB300 to UAE G42 / Saudi HUMAIN, Nov 2025, w/ conditions</td><td>U.S. Commerce + Bloomberg</td><td>High</td><td>Fact</td></tr>
+</tbody>
+</table></div>
+
+<footer>
+<p>Built from a multi-agent research run (7 web-grounded streams → adversarial verification → red-team → final synthesis). Figures reflect public estimates as of mid-2026; the most credible primary sources are Epoch AI and SemiAnalysis. Ranges, not false precision — treat the inference rows as estimates.</p>
+</footer>
+
+</div>
+<script>
+  var bar=document.getElementById('progress');
+  function upd(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    bar.style.width=pct+'%';
+  }
+  document.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);upd();
+</script>
+</body>
+</html>
